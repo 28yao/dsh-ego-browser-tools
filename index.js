@@ -189,9 +189,7 @@ export const inject = ['tools']
 const CALL_TIMEOUT_MS = 120000
 
 const GUIDANCE = {
-  section: 'browser-tools',
-  order: 'TOOL_COMPUTER_USE',
-  retirement: 'The browser tools are no longer available. Do not use them.',
+  section: 'dsh-ego-browser-tools',
   text: 'Browser tools drive the user\'s real ego lite browser (their profile and logins). '
     + 'For browser work use browser_open, browser_act, browser_read, and browser_finish instead of the ego-browser skill or CLI: '
     + 'do not write browser scripts or run ego-browser commands while these tools are available. '
@@ -321,7 +319,6 @@ export function apply(ctx, config = {}) {
         required: ['url'],
       },
       output: OUTPUT,
-      guidance: GUIDANCE,
       host: 'independent',
       timeoutMs: CALL_TIMEOUT_MS + 5000,
       presentCall(args) {
@@ -364,7 +361,6 @@ export function apply(ctx, config = {}) {
         required: ['steps'],
       },
       output: OUTPUT,
-      guidance: GUIDANCE,
       host: 'independent',
       timeoutMs: CALL_TIMEOUT_MS + 5000,
       presentCall(args) {
@@ -413,7 +409,6 @@ export function apply(ctx, config = {}) {
         },
       },
       output: OUTPUT,
-      guidance: GUIDANCE,
       host: 'independent',
       timeoutMs: CALL_TIMEOUT_MS + 5000,
       presentCall(args) {
@@ -454,7 +449,6 @@ export function apply(ctx, config = {}) {
         },
       },
       output: SCREENSHOT_OUTPUT,
-      guidance: GUIDANCE,
       host: 'independent',
       timeoutMs: CALL_TIMEOUT_MS + 5000,
       presentCall() {
@@ -490,7 +484,6 @@ export function apply(ctx, config = {}) {
         },
       },
       output: OUTPUT,
-      guidance: GUIDANCE,
       host: 'independent',
       timeoutMs: CALL_TIMEOUT_MS + 5000,
       presentCall() {
@@ -507,5 +500,29 @@ export function apply(ctx, config = {}) {
     },
   ]
 
-  for (const tool of tools) ctx.tools.register(tool)
+  const registerEffect = (fn) => {
+    if (typeof ctx.effect === 'function') return ctx.effect(fn)
+    return fn()
+  }
+
+  for (const tool of tools) registerEffect(() => ctx.tools.register(tool))
+
+  // Cross-version prompt guidance: only newer DSH reads a tool's `guidance`
+  // field, so register the same text through the systemPrompt service, which
+  // exists in every supported DSH version (0.2.2.x through 0.3.x).
+  let systemPrompt
+  try {
+    systemPrompt = typeof ctx.get === 'function' ? ctx.get('systemPrompt') : undefined
+  } catch {}
+  if (!systemPrompt) {
+    try { systemPrompt = ctx.systemPrompt } catch {}
+  }
+  if (systemPrompt && typeof systemPrompt.section === 'function') {
+    registerEffect(() => systemPrompt.section({
+      name: GUIDANCE.section,
+      order: 3000,
+      interpolate: false,
+      text: GUIDANCE.text,
+    }))
+  }
 }

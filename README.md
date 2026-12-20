@@ -17,7 +17,7 @@ DeepSeek Harness（DSH）插件：把本机已安装、已登录的官方 **ego 
 
 - Windows（当前仅在 Windows 上验证）
 - 已安装并至少启动过一次 **ego lite**，`ego-browser` CLI 可用
-- DSH `^0.3.0-rc.2`（已在 DSH 0.3.0-rc.2 验证）
+- DSH：`>=0.2.2-rc.1 <0.2.3-0 || >=0.2.3-alpha.4 <0.3.0-0 || >=0.3.0-rc.1 <0.4.0-0`（运行时实测 0.3.0-rc.2；工具 API 对照检查 0.2.2-rc.1、0.2.2-rc.5、0.2.3-alpha.4、0.3.0-rc.4）
 
 ## 安装
 
@@ -78,6 +78,13 @@ dsh plugin --profile desktop add github:28yao/dsh-ego-browser-tools
 
 - `command`：`ego-browser` 可执行文件路径；省略时自动查找默认安装路径或 PATH 中的 `ego-browser`
 - `spacePrefix`：ego TaskSpace 名称前缀，默认 `dsh-ego`
+
+## 版本兼容
+
+- 只依赖各版本都有的接口：`ctx.tools.register`、工具定义的 `output { schema, render }` 与 `execute`、`ctx.systemPrompt.section`、`ctx.effect`。
+- 工具使用指引通过 `systemPrompt.section` 注册，不依赖较新 DSH 才有的工具级 `guidance` 字段，因此 0.2.2.x 也能看到指引。
+- 旧版本没有 `host` 字段时会自动忽略，不影响注册与执行。
+- 兼容声明来自对 `@deepseek-ai/dsh-tools` 0.2.2-rc.1、0.2.2-rc.5、0.2.3-alpha.4、0.3.0-rc.4 的 API 对照；完整浏览器运行测试在 0.3.0-rc.2 上完成。旧版本如遇问题请提 issue。
 
 ## 使用建议
 

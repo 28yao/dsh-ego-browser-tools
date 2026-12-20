@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.1.0 — 2026-12-20
+
+- 兼容更多 DSH 版本：`engines.dsh` 扩展到 `0.2.2-rc.1` 起、`0.2.3-alpha.4` 起、`0.3.0-rc.1` 起（含各预发布线）。
+- 工具使用指引改由 `ctx.systemPrompt.section` 注册，不再依赖 0.3 才有的工具级 `guidance` 字段；0.2.2.x 也能显示指引。
+- 工具注册统一通过 `ctx.effect` 清理，并兼容没有 `ctx.effect` 的极简宿主。
+- 新增兼容性测试 `test/compat.test.mjs`。
+
 ## 1.0.3 — 2026-12-20
 
 - 插件页简介改为中文（`package.json` description 与 `locale/zh.json`、`locale/en.json` 同步更新）。

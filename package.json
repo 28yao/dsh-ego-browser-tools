@@ -1,11 +1,11 @@
 {
   "name": "dsh-ego-browser-tools",
-  "version": "1.0.3",
+  "version": "1.1.0",
   "type": "module",
   "description": "把本机已登录的 ego lite 浏览器变成 DSH 原生工具：常驻会话、批量动作、精简页面快照，支持截图和下载。",
   "main": "./index.js",
   "scripts": {
-    "test": "node --test test/integration.test.mjs"
+    "test": "node --test test/integration.test.mjs test/compat.test.mjs"
   },
   "keywords": [
     "dsh-plugin",
@@ -25,7 +25,7 @@
   },
   "engines": {
     "node": ">=22",
-    "dsh": "^0.3.0-rc.2"
+    "dsh": ">=0.2.2-rc.1 <0.2.3-0 || >=0.2.3-alpha.4 <0.3.0-0 || >=0.3.0-rc.1 <0.4.0-0"
   },
   "exports": {
     ".": "./index.js",
