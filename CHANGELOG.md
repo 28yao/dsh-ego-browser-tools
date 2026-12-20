@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.3 — 2026-12-20
+
+- 插件页简介改为中文（`package.json` description 与 `locale/zh.json`、`locale/en.json` 同步更新）。
+
 ## 1.0.2 — 2026-12-20
 
 - 公开发布准备：包名改为 `dsh-ego-browser-tools`，移除 `private`。

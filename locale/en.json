@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Ego browser tools",
-    "description": "Native browser tools that drive the user's ego lite browser with a persistent session, batched actions, and compact page snapshots.",
+    "description": "Native DeepSeek Harness browser tools for the official ego lite app: persistent session, batched actions, compact snapshots, screenshots, and downloads.",
     "detail": "docs/DETAIL.md"
   }
 }

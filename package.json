@@ -1,8 +1,8 @@
 {
   "name": "dsh-ego-browser-tools",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "type": "module",
-  "description": "Native DeepSeek Harness browser tools for the official ego lite app: persistent session, batched actions, compact snapshots, screenshots and downloads.",
+  "description": "把本机已登录的 ego lite 浏览器变成 DSH 原生工具：常驻会话、批量动作、精简页面快照，支持截图和下载。",
   "main": "./index.js",
   "scripts": {
     "test": "node --test test/integration.test.mjs"
