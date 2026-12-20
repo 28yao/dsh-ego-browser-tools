@@ -1,0 +1,51 @@
+{
+  "name": "dsh-ego-browser-tools",
+  "version": "1.0.2",
+  "type": "module",
+  "description": "Native DeepSeek Harness browser tools for the official ego lite app: persistent session, batched actions, compact snapshots, screenshots and downloads.",
+  "main": "./index.js",
+  "scripts": {
+    "test": "node --test test/integration.test.mjs"
+  },
+  "keywords": [
+    "dsh-plugin",
+    "deepseek-harness",
+    "ego-browser",
+    "ego-lite",
+    "browser-automation"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/28yao/dsh-ego-browser-tools.git"
+  },
+  "homepage": "https://github.com/28yao/dsh-ego-browser-tools#readme",
+  "bugs": {
+    "url": "https://github.com/28yao/dsh-ego-browser-tools/issues"
+  },
+  "engines": {
+    "node": ">=22",
+    "dsh": "^0.3.0-rc.2"
+  },
+  "exports": {
+    ".": "./index.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "ego-side.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "docs",
+    "icon.svg",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}

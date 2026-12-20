@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Ego 浏览器工具",
+    "description": "用原生工具驱动用户的 ego lite 浏览器：常驻会话、批量动作、精简页面快照。",
+    "detail": "docs/DETAIL.md"
+  }
+}

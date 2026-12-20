@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Ego browser tools",
+    "description": "Native browser tools that drive the user's ego lite browser with a persistent session, batched actions, and compact page snapshots.",
+    "detail": "docs/DETAIL.md"
+  }
+}

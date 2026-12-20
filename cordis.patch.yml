@@ -1,0 +1,5 @@
+# Browser tools for the user's ego lite browser: native tool calls instead of one script per step.
+- insert:
+    - id: dsh-ego-browser
+      name: 'dsh-ego-browser-tools'
+      config: {}
